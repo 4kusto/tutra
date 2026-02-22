@@ -1,0 +1,15 @@
+{"version": "1.1.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"url": "https://github.com/4kusto/wlroots-lean",
+   "type": "git",
+   "subDir": null,
+   "scope": "",
+   "rev": "58a2405997ff4b341b65121adb4155765670d087",
+   "name": "Wlroots",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": null,
+   "inherited": false,
+   "configFile": "lakefile.lean"}],
+ "name": "tutra",
+ "lakeDir": ".lake"}
