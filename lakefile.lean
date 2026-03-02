@@ -37,7 +37,7 @@ private def wlrootsLibs : Array String :=
 package tutra where
   moreLinkArgs := wlrootsLibs
 
-require Wlroots from git "https://github.com/4kusto/wlroots-lean"
+require Wlroots from git "https://github.com/4kusto/wlroots-lean" @ "main"
 
 lean_lib Tutra
 
