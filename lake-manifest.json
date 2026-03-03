@@ -5,7 +5,7 @@
    "type": "git",
    "subDir": null,
    "scope": "",
-   "rev": "3c4f55c0247a43866d87646ec5209fbcd59f984a",
+   "rev": "f7c0a271e68b96be7742b86035812dc5e5e0f7d1",
    "name": "Wlroots",
    "manifestFile": "lake-manifest.json",
    "inputRev": "main",

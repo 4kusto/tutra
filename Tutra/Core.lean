@@ -7,9 +7,18 @@ abbrev Event := Wlroots.Event
 abbrev Cmd := Wlroots.Cmd
 abbrev Action := Wlroots.WMAction
 
-private def launcherCmd : String := "wofi --show drun --normal-window || wofi --show drun"
-private def terminalCmd : String := "foot"
-private def browserCmd : String := "firefox || chromium || google-chrome-stable"
+private def sessionEnvPrefix : String :=
+  "env DBUS_SESSION_BUS_ADDRESS=\"${DBUS_SESSION_BUS_ADDRESS:-unix:path=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/bus}\" " ++
+  "XDG_SESSION_TYPE=\"${XDG_SESSION_TYPE:-wayland}\" " ++
+  "XDG_CURRENT_DESKTOP=\"${XDG_CURRENT_DESKTOP:-tutra}\""
+
+private def withSessionEnv (cmd : String) : String :=
+  sessionEnvPrefix ++ " " ++ cmd
+
+private def launcherCmd : String := withSessionEnv "wofi --show drun"
+private def terminalCmd : String := withSessionEnv "foot"
+private def browserCmd : String :=
+  withSessionEnv "firefox || chromium || google-chrome-stable"
 
 private def modShiftBit : UInt32 := (1 : UInt32) <<< 0
 private def modCtrlBit : UInt32 := (1 : UInt32) <<< 2

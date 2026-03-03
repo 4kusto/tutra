@@ -27,3 +27,13 @@ TUTRA_POINTER_FOCUS=click ./.lake/build/bin/tutra
 # focus follows pointer hover
 TUTRA_POINTER_FOCUS=hover ./.lake/build/bin/tutra
 ```
+
+## App launch notes
+
+`tutra` spawn commands now apply fallback session environment values for DBus/Wayland:
+
+- `DBUS_SESSION_BUS_ADDRESS` (fallback to `unix:path=${XDG_RUNTIME_DIR}/bus`)
+- `XDG_SESSION_TYPE=wayland`
+- `XDG_CURRENT_DESKTOP=tutra`
+
+ss
